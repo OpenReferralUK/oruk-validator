@@ -314,8 +314,29 @@ jobs:
           docker tag $IMAGE_TAG registry.heroku.com/${{ vars.HEROKU_STAGING_APP }}/web:latest
           docker push registry.heroku.com/${{ vars.HEROKU_STAGING_APP }}/web:latest
           heroku container:release web --app ${{ vars.HEROKU_STAGING_APP }}
-          sleep 12
-          curl --fail "${{ vars.STAGING_HEALTH_ENDPOINT }}" || echo "⚠️ Staging health check failed"
+      - name: Verify staging is healthy
+        env:
+          HEALTH_URL: ${{ vars.STAGING_HEALTH_ENDPOINT }}
+        run: |
+          # A URL with stray whitespace makes curl exit 3 ("URL rejected"), which
+          # is indistinguishable from an unhealthy app unless we check for it.
+          HEALTH_URL="$(printf '%s' "$HEALTH_URL" | tr -d '[:space:]')"
+          if [ -z "$HEALTH_URL" ]; then
+            echo "::error::STAGING_HEALTH_ENDPOINT is not set, so the deployment cannot be verified"
+            exit 1
+          fi
+          echo "Polling $HEALTH_URL for up to 5 minutes"
+          for attempt in $(seq 1 30); do
+            if curl --fail --silent --show-error --max-time 10 "$HEALTH_URL" -o health.json; then
+              echo "Healthy after $attempt attempt(s):"
+              cat health.json
+              exit 0
+            fi
+            echo "Attempt $attempt: not healthy yet, retrying in 10s"
+            sleep 10
+          done
+          echo "::error::staging did not become healthy within 5 minutes"
+          exit 1
 
   # --- JOB 8: DEPLOY PRODUCTION ---
   deploy-production:
@@ -338,8 +359,29 @@ jobs:
           docker tag $IMAGE_TAG registry.heroku.com/${{ vars.HEROKU_PROD_APP }}/web:latest
           docker push registry.heroku.com/${{ vars.HEROKU_PROD_APP }}/web:latest
           heroku container:release web --app ${{ vars.HEROKU_PROD_APP }}
-          sleep 12
-          curl --fail "${{ vars.HEALTH_ENDPOINT }}" || echo "⚠️ Production health check failed"
+      - name: Verify production is healthy
+        env:
+          HEALTH_URL: ${{ vars.HEALTH_ENDPOINT }}
+        run: |
+          # A URL with stray whitespace makes curl exit 3 ("URL rejected"), which
+          # is indistinguishable from an unhealthy app unless we check for it.
+          HEALTH_URL="$(printf '%s' "$HEALTH_URL" | tr -d '[:space:]')"
+          if [ -z "$HEALTH_URL" ]; then
+            echo "::error::HEALTH_ENDPOINT is not set, so the deployment cannot be verified"
+            exit 1
+          fi
+          echo "Polling $HEALTH_URL for up to 5 minutes"
+          for attempt in $(seq 1 30); do
+            if curl --fail --silent --show-error --max-time 10 "$HEALTH_URL" -o health.json; then
+              echo "Healthy after $attempt attempt(s):"
+              cat health.json
+              exit 0
+            fi
+            echo "Attempt $attempt: not healthy yet, retrying in 10s"
+            sleep 10
+          done
+          echo "::error::production did not become healthy within 5 minutes"
+          exit 1
       - name: Create Release
         uses: softprops/action-gh-release@v3.0.4
         with:
