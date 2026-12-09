@@ -306,13 +306,7 @@ public partial class EndpointTestingService(
                                 SchemaVersion = string.Empty,
                                 Duration = TimeSpan.Zero
                             };
-                            testResult.ValidationResult.Errors.Add(new ValidationError
-                            {
-                                Path = path,
-                                Message = $"Optional endpoint {method} {path} returned non-success status {statusCode}. This may indicate the endpoint is not implemented, which is acceptable for optional endpoints.",
-                                ErrorCode = "OPTIONAL_ENDPOINT_NON_SUCCESS",
-                                Severity = "Warning"
-                            });
+                            testResult.ValidationResult.Errors.Add(ValidationError.OptionalEndpointNonSuccess(path, method, statusCode));
                             result.Status = EndpointTestStatus.PassedWithWarnings;
                         }
                         else
@@ -325,13 +319,7 @@ public partial class EndpointTestingService(
                                 SchemaVersion = string.Empty,
                                 Duration = TimeSpan.Zero
                             };
-                            testResult.ValidationResult.Errors.Add(new ValidationError
-                            {
-                                Path = path,
-                                Message = $"Required endpoint {method} {path} returned non-success status {statusCode}. Expected 2xx status code.",
-                                ErrorCode = "REQUIRED_ENDPOINT_FAILED",
-                                Severity = "Error"
-                            });
+                            testResult.ValidationResult.Errors.Add(ValidationError.RequiredEndpointFailed(path, method, statusCode));
                             result.Status = EndpointTestStatus.FailedValidation;
                         }
                     }
@@ -461,25 +449,13 @@ public partial class EndpointTestingService(
 
                 if (isOptionalEndpoint)
                 {
-                    firstPageResult.ValidationResult!.Errors.Add(new ValidationError
-                    {
-                        Path = path,
-                        Message = $"Optional endpoint {method} {path} returned non-success status {statusCode}. This may indicate the endpoint is not implemented, which is acceptable for optional endpoints.",
-                        ErrorCode = "OPTIONAL_ENDPOINT_NON_SUCCESS",
-                        Severity = "Warning"
-                    });
+                    firstPageResult.ValidationResult!.Errors.Add(ValidationError.OptionalEndpointNonSuccess(path, method, statusCode));
                     NormalizeValidationResultErrors(firstPageResult.ValidationResult);
                     result.Status = EndpointTestStatus.PassedWithWarnings;
                 }
                 else
                 {
-                    firstPageResult.ValidationResult!.Errors.Add(new ValidationError
-                    {
-                        Path = path,
-                        Message = $"Required endpoint {method} {path} returned non-success status {statusCode}. Expected 2xx status code.",
-                        ErrorCode = "REQUIRED_ENDPOINT_FAILED",
-                        Severity = "Error"
-                    });
+                    firstPageResult.ValidationResult!.Errors.Add(ValidationError.RequiredEndpointFailed(path, method, statusCode));
                     NormalizeValidationResultErrors(firstPageResult.ValidationResult);
                     result.Status = EndpointTestStatus.FailedValidation;
                 }
@@ -506,13 +482,7 @@ public partial class EndpointTestingService(
         // Warn if feed returns no rows
         if (itemCount == 0)
         {
-            firstPageResult.ValidationResult!.Errors.Add(new ValidationError
-            {
-                Path = path,
-                Message = $"Paginated endpoint {method} {path} returned 0 items. Consider verifying if this is expected or if the feed should contain data.",
-                ErrorCode = "EMPTY_FEED_WARNING",
-                Severity = "Warning"
-            });
+            firstPageResult.ValidationResult!.Errors.Add(ValidationError.EmptyFeedWarning(path, method));
             NormalizeValidationResultErrors(firstPageResult.ValidationResult);
             firstPageResult.ValidationResult.IsValid = false;
             result.Status = EndpointTestStatus.PassedWithWarnings;

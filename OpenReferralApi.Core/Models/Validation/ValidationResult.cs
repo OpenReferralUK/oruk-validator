@@ -61,6 +61,28 @@ public class ValidationError
 
     [JsonPropertyName("recordId")]
     public string? RecordId { get; set; }
+
+    public static ValidationError OptionalEndpointNonSuccess(string path, string method, int statusCode) => new ValidationError
+    {
+        Path = path,
+        Message = $"Optional endpoint {method} {path} returned non-success status {statusCode}. This may indicate the endpoint is not implemented, which is acceptable for optional endpoints.",
+        ErrorCode = "OPTIONAL_ENDPOINT_NON_SUCCESS",
+        Severity = "Warning"
+    };
+
+    public static ValidationError RequiredEndpointFailed(string path, string method, int statusCode) => new ValidationError
+    {
+        Path = path,
+        Message = $"Required endpoint {method} {path} returned non-success status {statusCode}. Expected 2xx status code.",
+        ErrorCode = "REQUIRED_ENDPOINT_FAILED",
+        Severity = "Error"
+    };
+
+    public static ValidationError EmptyFeedWarning(string path, string method) => new ValidationError
+    {
+        Path = path,
+        Message = $"Paginated endpoint {method} {path} returned 0 items. Consider verifying if this is expected or if the feed should contain data.",
+        ErrorCode = "EMPTY_FEED_WARNING",
+        Severity = "Warning"
+    };
 }
-
-

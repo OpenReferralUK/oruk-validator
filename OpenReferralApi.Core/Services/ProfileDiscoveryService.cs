@@ -377,7 +377,7 @@ public partial class ProfileDiscoveryService(
                    || content.Contains("\"swagger\"", StringComparison.OrdinalIgnoreCase);
         }
 
-        return Constants.OpenApiYamlRegex.IsMatch(content);
+        return Constants.OpenApiYamlRegex().IsMatch(content);
     }
 
     private static string? TryGetPathString(JsonNode? root, string path)
@@ -697,7 +697,7 @@ public partial class ProfileDiscoveryService(
         var discoveredUrls = new List<string>();
         var seen = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
 
-        foreach (Match match in Constants.SwaggerUiConfigUrlRegex.Matches(htmlContent))
+        foreach (Match match in Constants.SwaggerUiConfigUrlRegex().Matches(htmlContent))
         {
             AddResolvedUrl(match.Groups[1].Value, baseUrl, seen, discoveredUrls);
         }
@@ -715,7 +715,7 @@ public partial class ProfileDiscoveryService(
             return Task.FromResult(discoveredUrls);
         }
 
-        foreach (Match match in Constants.SwaggerUiDefinitionUrlRegex.Matches(uiHtml))
+        foreach (Match match in Constants.SwaggerUiDefinitionUrlRegex().Matches(uiHtml))
         {
             var path = match.Groups[1].Value;
             if (string.IsNullOrWhiteSpace(path))
@@ -730,17 +730,17 @@ public partial class ProfileDiscoveryService(
             }
         }
 
-        foreach (Match match in Constants.SwaggerUiApiDocsRegex.Matches(uiHtml))
+        foreach (Match match in Constants.SwaggerUiApiDocsRegex().Matches(uiHtml))
         {
             AddResolvedUrl(match.Groups[1].Value, baseUri, seen, discoveredUrls);
         }
 
-        foreach (Match match in Constants.SpecUrlAttributeRegex.Matches(uiHtml))
+        foreach (Match match in Constants.SpecUrlAttributeRegex().Matches(uiHtml))
         {
             AddResolvedUrl(match.Groups[1].Value, baseUri, seen, discoveredUrls);
         }
 
-        foreach (Match match in Constants.RedocInitRegex.Matches(uiHtml))
+        foreach (Match match in Constants.RedocInitRegex().Matches(uiHtml))
         {
             AddResolvedUrl(match.Groups[1].Value, baseUri, seen, discoveredUrls);
         }

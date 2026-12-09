@@ -2,7 +2,7 @@ using System.Text.RegularExpressions;
 
 namespace OpenReferralApi.Core.Helpers;
 
-internal static class Constants
+internal static partial class Constants
 {
     internal static readonly string[] OpenApiDocumentProbePaths =
   [
@@ -52,33 +52,27 @@ internal static class Constants
     ];
     
     /// <summary>Detects OpenAPI/Swagger YAML roots by matching lines like: <c>openapi: 3.0.0</c> or <c>swagger: "2.0"</c>.</summary>
-    internal static readonly Regex OpenApiYamlRegex = new(
-        @"(?m)^\s*(openapi|swagger)\s*:\s*",
-        RegexOptions.Compiled);
+    [GeneratedRegex(@"(?m)^\s*(openapi|swagger)\s*:\s*")]
+    internal static partial Regex OpenApiYamlRegex();
 
     /// <summary>Captures JSON/YAML definition URLs from Swagger UI config snippets like: <c>url: '/openapi.json'</c>.</summary>
-    internal static readonly Regex SwaggerUiDefinitionUrlRegex = new(
-        @"(?<![a-zA-Z0-9_])url\s*[:=]\s*[""']([^""']+\.(?:json|yaml|yml))[""']",
-        RegexOptions.Compiled | RegexOptions.IgnoreCase);
+    [GeneratedRegex(@"(?<![a-zA-Z0-9_])url\s*[:=]\s*[""']([^""']+\.(?:json|yaml|yml))[""']", RegexOptions.IgnoreCase)]
+    internal static partial Regex SwaggerUiDefinitionUrlRegex();
 
     /// <summary>Captures api-docs style endpoints from Swagger UI config snippets like: <c>url = '/v3/api-docs'</c>.</summary>
-    internal static readonly Regex SwaggerUiApiDocsRegex = new(
-        @"(?<![a-zA-Z0-9_])url\s*[:=]\s*[""']([^""']*api-docs[^""']*)[""']",
-        RegexOptions.Compiled | RegexOptions.IgnoreCase);
+    [GeneratedRegex(@"(?<![a-zA-Z0-9_])url\s*[:=]\s*[""']([^""']*api-docs[^""']*)[""']", RegexOptions.IgnoreCase)]
+    internal static partial Regex SwaggerUiApiDocsRegex();
 
     /// <summary>Captures Swagger UI config URL declarations such as: <c>configUrl: '/swagger-config'</c>.</summary>
-    internal static readonly Regex SwaggerUiConfigUrlRegex = new(
-        @"configUrl\s*[:=]\s*[""']([^""']+)[""']",
-        RegexOptions.Compiled | RegexOptions.IgnoreCase);
+    [GeneratedRegex(@"configUrl\s*[:=]\s*[""']([^""']+)[""']", RegexOptions.IgnoreCase)]
+    internal static partial Regex SwaggerUiConfigUrlRegex();
 
     /// <summary>Captures spec-url attribute values from HTML elements like: <c>spec-url="/openapi.json"</c>.</summary>
-    internal static readonly Regex SpecUrlAttributeRegex = new(
-        @"spec-url\s*=\s*[""']([^""']+)[""']",
-        RegexOptions.Compiled | RegexOptions.IgnoreCase);
+    [GeneratedRegex(@"spec-url\s*=\s*[""']([^""']+)[""']", RegexOptions.IgnoreCase)]
+    internal static partial Regex SpecUrlAttributeRegex();
 
     /// <summary>Captures the first argument passed to <c>Redoc.init(...)</c>, typically the spec URL.</summary>
-    internal static readonly Regex RedocInitRegex = new(
-        @"Redoc\.init\(\s*[""']([^""']+)[""']",
-        RegexOptions.Compiled | RegexOptions.Singleline);
+    [GeneratedRegex(@"Redoc\.init\(\s*[""']([^""']+)[""']", RegexOptions.Singleline)]
+    internal static partial Regex RedocInitRegex();
 
 }
