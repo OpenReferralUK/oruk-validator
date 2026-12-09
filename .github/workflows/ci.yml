@@ -174,6 +174,12 @@ jobs:
           labels: ${{ steps.meta.outputs.labels }}
           cache-from: type=gha
           cache-to: type=gha,mode=max
+          # Push a single-platform image manifest rather than an OCI image index.
+          # Attestations make buildx push an index; the Heroku deploy job pulls that
+          # index by digest, retags it and pushes it on, and Heroku's registry
+          # rejects an OCI index with "error from registry: unsupported".
+          provenance: false
+          sbom: false
       - name: Record image reference with digest
         id: image_ref
         run: |
