@@ -86,7 +86,7 @@ jobs:
         with:
           dotnet-version: ${{ env.DOTNET_VERSION }}
       - name: Initialize CodeQL
-        uses: github/codeql-action/init@v4.39.3
+        uses: github/codeql-action/init@v4.39.6
         with:
           languages: ${{ matrix.language }}
           build-mode: none
@@ -95,7 +95,7 @@ jobs:
           dotnet restore OpenReferralApi.sln
           dotnet build OpenReferralApi.sln --configuration Release --no-restore --verbosity normal
       - name: Perform CodeQL Analysis
-        uses: github/codeql-action/analyze@v4.39.3
+        uses: github/codeql-action/analyze@v4.39.6
 
   # --- JOB 3: TRIVY FS ---
   security-scan-fs:
@@ -120,7 +120,7 @@ jobs:
           output: 'trivy-fs-results.sarif'
           severity: 'CRITICAL,HIGH,MEDIUM,UNKNOWN'
       - name: Upload Trivy FS SARIF
-        uses: github/codeql-action/upload-sarif@v4.39.3
+        uses: github/codeql-action/upload-sarif@v4.39.6
         if: always()
         with:
           sarif_file: trivy-fs-results.sarif
@@ -227,7 +227,7 @@ jobs:
           severity: 'CRITICAL,HIGH,MEDIUM,UNKNOWN'
 
       - name: Upload Trivy Image SARIF
-        uses: github/codeql-action/upload-sarif@v4.39.3
+        uses: github/codeql-action/upload-sarif@v4.39.6
         if: always() && hashFiles('trivy-image-results.sarif') != ''
         with:
           sarif_file: trivy-image-results.sarif
@@ -383,7 +383,7 @@ jobs:
           echo "::error::production did not become healthy within 5 minutes"
           exit 1
       - name: Create Release
-        uses: softprops/action-gh-release@v3.0.4
+        uses: softprops/action-gh-release@v3.0.5
         with:
           tag_name: v${{ github.run_number }}
           name: Release v${{ github.run_number }}
