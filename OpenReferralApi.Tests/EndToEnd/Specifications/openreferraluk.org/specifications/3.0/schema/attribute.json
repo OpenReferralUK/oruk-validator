@@ -1,0 +1,66 @@
+{
+  "name": "attribute",
+  "path": "attribute.csv",
+  "description": "The other_attributes table creates a link between entities other than service and one or more classifications that describe the entity.",
+  "datapackage_metadata": {
+    "format": "csv",
+    "mediatype": "text/csv",
+    "profile": "tabular-data-resource",
+    "order": 4
+  },
+  "type": "object",
+  "properties": {
+    "id": {
+      "name": "id",
+      "type": "string",
+      "title": "Identifier",
+      "description": "The identifier of the attribute entry. Each attribute entry should have a unique identifier.",
+      "format": "uuid",
+      "constraints": {
+        "unique": true
+      },
+      "example": "ae58cc39-8b70-4ab1-8aea-786882e5ac8e",
+      "core": "Y"
+    },
+    "link_id": {
+      "name": "link_id",
+      "type": "string",
+      "title": "Link Identifier",
+      "description": "The identifier of the entity to which this taxonomy term applies.",
+      "format": "uuid",
+      "constraints": {
+        "unique": false
+      },
+      "example": "f28dd44b-0c4d-479f-8e90-4c52219a8b3c",
+      "core": "Y"
+    },
+    "taxonomy_term_id": {
+      "name": "taxonomy_term_id",
+      "type": "string",
+      "title": "Taxonomy Term Identifier",
+      "description": "The identifier of this taxonomy term from the taxonomy table.",
+      "format": "uuid",
+      "constraints": {
+        "unique": false
+      },
+      "example": "3f7b145d-84af-42d7-8fae-eaca714b02b2",
+      "core": "Y"
+    },
+    "link_type": {
+      "name": "link_type",
+      "type": "string",
+      "title": "Link Type",
+      "description": "A code taken from an enumerated open codelist to indicate what the taxonomy term describes, e.g. the service eligibility or intended audience.",
+      "constraints": {
+        "unique": false
+      },
+      "example": "link_type",
+      "core": "Y"
+    },
+    "taxonomy_term": {
+      "$ref": "https://openreferraluk.org/specifications/3.0/schema/taxonomy_term.json"
+    }
+  },
+  "required": ["id"],
+  "tabular_required": ["link_id", "taxonomy_term_id", "link_entity"]
+}

@@ -24,6 +24,11 @@
     </ItemGroup>
 
     <ItemGroup>
+      <!-- Vendored HSDS-UK specification used by the end-to-end golden tests. -->
+      <None Include="EndToEnd\Specifications\**\*" CopyToOutputDirectory="PreserveNewest" />
+    </ItemGroup>
+
+    <ItemGroup>
       <ProjectReference Include="..\OpenReferralApi\OpenReferralApi.csproj" />
     </ItemGroup>
 
