@@ -1,0 +1,257 @@
+{
+  "name": "service",
+  "path": "services.csv",
+  "description": "The details of the services provided by organizations to a range of different groups.",
+  "datapackage_metadata": {
+    "format": "csv",
+    "mediatype": "text/csv",
+    "profile": "tabular-data-resource",
+    "order": 3
+  },
+  "type": "object",
+  "properties": {
+    "id": {
+      "name": "id",
+      "type": "string",
+      "title": "Identifier",
+      "description": "The identifier for the service. Each service must have a unique identifier.",
+      "format": "uuid",
+      "constraints": {
+        "unique": true
+      },
+      "example": "ac148810-d857-441c-9679-408f346de14b",
+      "core": "Y"
+    },
+    "organization_id": {
+      "name": "organization_id",
+      "type": "string",
+      "title": "Organization Identifier",
+      "description": "The identifier of the organization that provides this service.",
+      "format": "uuid",
+      "constraints": {
+        "unique": false
+      },
+      "example": "d9d5e0f5-d3ce-4f73-9a2f-4dd0ecc6c610",
+      "core": "Y"
+    },
+    "name": {
+      "name": "name",
+      "type": "string",
+      "title": "Name",
+      "description": "The official or public name of the service.",
+      "constraints": {
+        "unique": false
+      },
+      "example": "Community Counselling",
+      "core": "Y"
+    },
+    "description": {
+      "name": "description",
+      "type": "string",
+      "title": "Description",
+      "description": "A free text description of the service.",
+      "constraints": {
+        "unique": false
+      },
+      "example": "Counselling Services provided by trained professionals. Suitable for people with mental health conditions such as anxiety, depression, or eating disorders as well as people experiencing difficult life events and circumstances. ",
+      "core": "Y"
+    },
+    "url": {
+      "name": "url",
+      "type": "string",
+      "title": "URL",
+      "description": "URL of the service",
+      "format": "uri",
+      "constraints": {
+        "unique": false
+      },
+      "example": "http://example.com/counselling",
+      "core": "Y"
+    },
+    "email": {
+      "name": "email",
+      "type": "string",
+      "title": "Email",
+      "description": "An email address which can be used to contact the service provider.",
+      "format": "email",
+      "constraints": {
+        "unique": false
+      },
+      "example": "email@example.com",
+      "core": "Y"
+    },
+    "status": {
+      "name": "status",
+      "type": "string",
+      "title": "Status",
+      "description": "The current status of the service which can be active, inactive, defunct, or temporarily closed.",
+      "constraints": {
+        "unique": false
+      },
+      "example": "active",
+      "core": "Y",
+      "enum": ["active", "inactive", "defunct", "temporarily closed"]
+    },
+    "fees": {
+      "name": "fees",
+      "type": "string",
+      "title": "Fees",
+      "description": "DEPRECATED: Details of any charges for service users to access this service.",
+      "constraints": {
+        "unique": false
+      },
+      "example": "fees_description"
+    },
+    "accreditations": {
+      "name": "accreditations",
+      "type": "string",
+      "title": "Accreditations",
+      "description": "A free text description of any accreditations. Accreditation is the formal evaluation of an organization or program against best practice standards set by an accrediting organization.",
+      "constraints": {
+        "unique": false
+      },
+      "example": "All of our practitioners are accredited by the BASC, UKCP, and the Professional Standards Body"
+    },
+    "minimum_age": {
+      "name": "minimum_age",
+      "type": "number",
+      "title": "Minimum Age",
+      "description": "The minimum age of a person required to meet this eligibility requirement.",
+      "constraints": {
+        "unique": false
+      },
+      "example": "12"
+    },
+    "maximum_age": {
+      "name": "maximum_age",
+      "type": "number",
+      "title": "Maximum Age",
+      "description": "The maximum age of a person required to meet this eligibility requirement.",
+      "constraints": {
+        "unique": false
+      },
+      "example": "100"
+    },
+    "assured_date": {
+      "name": "assured_date",
+      "type": "string",
+      "title": "Assured Date",
+      "description": "The date that the information about the service was last checked.",
+      "constraints": {
+        "unique": false
+      },
+      "example": "2005-01-01",
+      "datapackage_type": "date"
+    },
+    "assurer_email": {
+      "name": "assurer_email",
+      "type": "string",
+      "title": "Assurer Email",
+      "description": "The contact e-mail address for the person or organization which last assured the service.",
+      "format": "email",
+      "constraints": {
+        "unique": false
+      },
+      "example": "email@example.com"
+    },
+    "alert": {
+      "name": "alert",
+      "type": "string",
+      "title": "Alert",
+      "description": "A description of any short term alerts concerning the service.",
+      "constraints": {
+        "unique": false
+      },
+      "example": "Following COVID-19 we have moved most of our counselling sessions online. Please contact the reception if you require further information."
+    },
+    "last_modified": {
+      "name": "last_modified",
+      "type": "string",
+      "format": "date-time",
+      "datapackage_type": "datetime",
+      "title": "Last Modified",
+      "description": "The datetime when the service, or any related information about the service, has changed. Should have millisecond accuracy.",
+      "constraints": {
+        "unique": false
+      },
+      "example": "2023-03-15T10:30:45.123Z"
+    },
+    "schedules": {
+      "name": "schedules",
+      "type": "array",
+      "title": "Schedules",
+      "description": "The details of when a service or location is open. Entries are RFC 5545 RRULES.",
+      "items": {
+        "$ref": "https://openreferraluk.org/specifications/3.0/schema/schedule.json"
+      }
+    },
+    "service_areas": {
+      "name": "service_areas",
+      "type": "array",
+      "title": "Service Areas",
+      "description": "The details of the geographic area for which a service is available.",
+      "items": {
+        "$ref": "https://openreferraluk.org/specifications/3.0/schema/service_area.json"
+      }
+    },
+    "service_at_locations": {
+      "name": "service_at_locations",
+      "type": "array",
+      "title": "Service At Locations",
+      "description": "A link between a service and a specific location.",
+      "items": {
+        "$ref": "https://openreferraluk.org/specifications/3.0/schema/service_at_location.json"
+      }
+    },
+    "languages": {
+      "name": "languages",
+      "type": "array",
+      "title": "Languages",
+      "description": "The details of the languages that are spoken at locations or services. This does not include languages which can only be used with interpretation.",
+      "items": {
+        "$ref": "https://openreferraluk.org/specifications/3.0/schema/language.json"
+      }
+    },
+    "organization": {
+      "$ref": "https://openreferraluk.org/specifications/3.0/schema/organization.json"
+    },
+    "funding": {
+      "name": "funding",
+      "type": "array",
+      "title": "Funding",
+      "description": "The sources of funding for a service or organization.",
+      "items": {
+        "$ref": "https://openreferraluk.org/specifications/3.0/schema/funding.json"
+      }
+    },
+    "cost_options": {
+      "name": "cost_options",
+      "type": "array",
+      "title": "Cost Options",
+      "description": "The costs of a service at certain points in time. This is an LGA Extension table. This table provides a structured version of the text information contained in the 'fees' field of the 'service' table.",
+      "items": {
+        "$ref": "https://openreferraluk.org/specifications/3.0/schema/cost_option.json"
+      }
+    },
+    "contacts": {
+      "name": "contacts",
+      "type": "array",
+      "title": "Contacts",
+      "description": "The details of the named contacts for services and organizations.",
+      "items": {
+        "$ref": "https://openreferraluk.org/specifications/3.0/schema/contact.json"
+      }
+    },
+    "attributes": {
+      "name": "attributes",
+      "type": "array",
+      "title": "Attributes",
+      "description": "A link between a service and one or more classifications that describe the nature of the service provided.",
+      "items": {
+        "$ref": "https://openreferraluk.org/specifications/3.0/schema/attribute.json"
+      }
+    }
+  },
+  "required": ["id", "name", "status"],
+  "tabular_required": ["organization_id"]
+}
