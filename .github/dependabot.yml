@@ -43,6 +43,17 @@ updates:
           - "Meziantou.*"
           - "Refit*"
           - "Polly"
+    # NUnit 5 changed Assert.ThrowsAsync<T> to return Task<T> rather than T, so
+    # `var ex = Assert.ThrowsAsync<...>(...); ex.Message` no longer compiles.
+    # There are 26 Assert.Throws*/Catch* call sites across six test files, each
+    # needing to be checked for the async form, so this is a deliberate change
+    # rather than a dependency bump. Because NUnit sits in the testing-packages
+    # group, leaving it unignored also blocks coverlet.collector, Moq and
+    # NUnit3TestAdapter every week (#445, #455). Majors only -- 4.x updates and
+    # the rest of the group still come through.
+    ignore:
+      - dependency-name: "NUnit"
+        update-types: ["version-update:semver-major"]
 
   # ── Docker ───────────────────────────────────────────────────────────────────
   - package-ecosystem: "docker"
