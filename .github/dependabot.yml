@@ -62,6 +62,20 @@ updates:
       docker-images:
         patterns:
           - "*"
+    # The .NET base images must move in step with <TargetFramework> in the three
+    # .csproj files and DOTNET_VERSION in ci.yml. .NET does not roll forward
+    # across major versions by default, so bumping the runtime image alone gives
+    # a container that cannot start:
+    #   Framework: 'Microsoft.NETCore.App', version '10.0.0' not found
+    # That is a silent failure in PR CI (the deploy jobs only run on push) and it
+    # fails the ZAP scan, which has no running app to scan. #417 and #436 were
+    # both closed for this. Majors are therefore ignored here and handled as a
+    # deliberate framework upgrade; minor and patch updates still come through.
+    ignore:
+      - dependency-name: "mcr.microsoft.com/dotnet/aspnet"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "mcr.microsoft.com/dotnet/sdk"
+        update-types: ["version-update:semver-major"]
 
   # ── GitHub Actions ───────────────────────────────────────────────────────────
   - package-ecosystem: "github-actions"
